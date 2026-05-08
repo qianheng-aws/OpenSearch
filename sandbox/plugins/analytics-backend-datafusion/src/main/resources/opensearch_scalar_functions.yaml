@@ -178,6 +178,27 @@ scalar_functions:
           - value: "string"
             name: "replacement"
         return: string
+  - name: crc32
+    description: >-
+      Compute the CRC32 (IEEE 802.3) checksum of the input bytes and return the
+      unsigned 32-bit result widened to BIGINT. Matches MySQL `CRC32` semantics:
+      NULL input yields NULL output. Lowering target for PPL `eval f = crc32(x)`;
+      Calcite emits `SqlLibraryOperators.CRC32` which DataFusionFragmentConvertor
+      maps to this extension. Resolved by datafusion-substrait to the Rust UDF
+      registered in `udf/crc32.rs`.
+    impls:
+      - args:
+          - value: "varchar<L1>"
+            name: "input"
+        return: i64
+      - args:
+          - value: "string"
+            name: "input"
+        return: i64
+      - args:
+          - value: "binary"
+            name: "input"
+        return: i64
   - name: regexp_replace
     description: >-
       Regex string replacement — replace every match of `pattern` in `input`

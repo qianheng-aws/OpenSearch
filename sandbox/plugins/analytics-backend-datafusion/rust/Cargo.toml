@@ -49,6 +49,9 @@ chrono-tz = "0.10"
 
 tokio-metrics = { workspace = true }
 
+# crc32 UDF
+crc32fast = { workspace = true }
+
 [dev-dependencies]
 criterion = { workspace = true }
 tempfile = { workspace = true }

@@ -167,7 +167,8 @@ public class DataFusionAnalyticsBackendPlugin implements AnalyticsSearchBackendP
         ScalarFunction.SCALAR_MIN,
         ScalarFunction.YEAR,
         ScalarFunction.CONVERT_TZ,
-        ScalarFunction.UNIX_TIMESTAMP
+        ScalarFunction.UNIX_TIMESTAMP,
+        ScalarFunction.CRC32
     );
 
     private static final Set<AggregateFunction> AGG_FUNCTIONS = Set.of(

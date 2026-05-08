@@ -114,7 +114,8 @@ public class DataFusionFragmentConvertor implements FragmentConvertor {
         FunctionMappings.s(SqlStdOperatorTable.PI, "pi"),
         FunctionMappings.s(SqlStdOperatorTable.RAND, "random"),
         FunctionMappings.s(SqlLibraryOperators.LOG, "logb"),
-        FunctionMappings.s(SignumFunction.FUNCTION, SignumFunction.NAME)
+        FunctionMappings.s(SignumFunction.FUNCTION, SignumFunction.NAME),
+        FunctionMappings.s(SqlLibraryOperators.CRC32, "crc32")
     );
 
     private final SimpleExtension.ExtensionCollection extensions;

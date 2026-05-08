@@ -12,6 +12,7 @@
 //!
 //! Functions registered here:
 //! - `convert_tz(ts, from_tz, to_tz)` — DST-aware timezone shift (chrono-tz)
+//! - `crc32(input)` — MySQL-compatible CRC32 (IEEE 802.3) checksum (crc32fast)
 
 use datafusion::arrow::datatypes::{DataType, TimeUnit};
 use datafusion::common::plan_err;
@@ -113,10 +114,12 @@ pub(crate) fn coerce_args(
 }
 
 pub mod convert_tz;
+pub mod crc32;
 
 pub fn register_all(ctx: &SessionContext) {
     convert_tz::register_all(ctx);
-    log::info!("OpenSearch UDF register_all: convert_tz registered");
+    crc32::register_all(ctx);
+    log::info!("OpenSearch UDF register_all: convert_tz, crc32 registered");
 }
 
 #[cfg(test)]

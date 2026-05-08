@@ -101,7 +101,7 @@ Start a cluster manually (see below), then run tests against it:
 NATIVE_LIB_DIR=$(pwd)/sandbox/libs/dataformat-native/rust/target/release
 
 ./gradlew run -Dsandbox.enabled=true \
-  -PinstalledPlugins="['analytics-engine', 'parquet-data-format', 'analytics-backend-datafusion', 'analytics-backend-lucene', 'dsl-query-executor', 'composite-engine', 'test-ppl-frontend']" \
+  -PinstalledPlugins="['arrow-flight-rpc', 'analytics-engine', 'parquet-data-format', 'analytics-backend-datafusion', 'analytics-backend-lucene', 'dsl-query-executor', 'composite-engine', 'test-ppl-frontend']" \
   -Dtests.jvm.argline="-Djava.library.path=$NATIVE_LIB_DIR -Dopensearch.experimental.feature.pluggable.dataformat.enabled=true" \
   -x javadoc -x test -x missingJavadoc
 ```
